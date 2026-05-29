@@ -1,0 +1,196 @@
+{
+  "name": "agapeoutdoor-store",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "14.2.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  }
+}
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true
+};
+
+module.exports = nextConfig;
+export default function RootLayout({ children }) {
+  return (
+    <html lang="pt-br">
+      <body style={{ margin: 0, fontFamily: "Arial", background: "#0b0b0b", color: "#fff" }}>
+        {children}
+      </body>
+    </html>
+  );
+}
+export default function Home() {
+  const products = [
+    // ⚽ ESPORTE E LAZER
+    "Corda de pular ajustável",
+    "Faixa elástica de resistência",
+    "Bola de futebol recreativa",
+    "Luva de academia",
+    "Colchonete de yoga",
+    "Garrafa shaker",
+    "Garrafa térmica esportiva",
+    "Cones de treino",
+    "Tornozeleira de peso",
+    "Squeeze esportivo",
+
+    // 📚 ESTUDOS
+    "Canetas marca-texto kit",
+    "Caderno universitário",
+    "Luminária LED de mesa",
+    "Suporte de celular",
+    "Estojo escolar",
+    "Lapiseira 0.7mm",
+    "Fichário A4",
+    "Post-its coloridos",
+    "Mochila escolar",
+    "Calculadora simples",
+
+    // 💄 BELEZA
+    "Kit pincéis maquiagem",
+    "Esponja beauty blender",
+    "Máscara facial kit",
+    "Escova limpeza facial",
+    "Espelho portátil",
+    "Curvador de cílios",
+    "Batom matte",
+    "Primer facial",
+    "Pó compacto",
+    "Removedor de cravos",
+
+    // 🍳 COZINHA
+    "Cortador de legumes",
+    "Colheres medidoras",
+    "Abridor de lata",
+    "Espremedor de alho",
+    "Faca multiuso",
+    "Descascador legumes",
+    "Forma de silicone",
+    "Funil silicone",
+    "Ralador inox",
+    "Tampa universal",
+
+    // 📱 ELETRÔNICOS
+    "Fone Bluetooth",
+    "Cabo USB 3 em 1",
+    "Carregador rápido",
+    "Power bank",
+    "Ring light",
+    "Suporte celular carro",
+    "Caixa de som mini",
+    "Adaptador USB",
+    "Controle celular game",
+    "Cabo reforçado nylon",
+
+    // 👕 ROUPAS
+    "Camiseta básica",
+    "Camiseta oversized",
+    "Moletom capuz",
+    "Jaqueta leve",
+    "Boné ajustável",
+    "Meias esportivas",
+    "Bermuda tactel",
+    "Calça jogger",
+    "Top feminino",
+    "Polo casual",
+
+    // 👟 TÊNIS
+    "Tênis branco casual",
+    "Tênis running leve",
+    "Tênis preto esportivo",
+    "Sapatênis masculino",
+    "Tênis street urbano",
+    "Tênis caminhada",
+    "Tênis academia",
+    "Tênis feminino branco",
+    "Slip-on fácil",
+    "Tênis mesh respirável"
+  ];
+
+  return (
+    <main>
+      {/* HEADER */}
+      <header style={{
+        padding: 20,
+        background: "#111",
+        borderBottom: "1px solid #222",
+        position: "sticky",
+        top: 0
+      }}>
+        <h1 style={{ color: "#d4af37", margin: 0 }}>Agapeoutdoor</h1>
+      </header>
+
+      {/* HERO */}
+      <section style={{
+        padding: 40,
+        textAlign: "center",
+        background: "linear-gradient(90deg,#111,#1a1a1a)"
+      }}>
+        <h2 style={{ fontSize: 28 }}>Loja Virtual de Produtos Populares</h2>
+        <p style={{ color: "#aaa" }}>Barato • Popular • Entrega rápida via parceiro</p>
+      </section>
+
+      {/* PRODUTOS */}
+      <section style={{ padding: 20 }}>
+        <h2>Produtos</h2>
+
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+          gap: 15,
+          marginTop: 20
+        }}>
+          {products.map((p, i) => (
+            <div key={i} style={{
+              background: "#151515",
+              padding: 15,
+              borderRadius: 10,
+              border: "1px solid #222"
+            }}>
+              <h3 style={{ fontSize: 16 }}>{p}</h3>
+
+              <p style={{ color: "#d4af37", fontSize: 14 }}>
+                Produto popular
+              </p>
+
+              <a
+                href="#"
+                style={{
+                  display: "inline-block",
+                  marginTop: 10,
+                  padding: "8px 12px",
+                  background: "#d4af37",
+                  color: "#000",
+                  textDecoration: "none",
+                  borderRadius: 6,
+                  fontWeight: "bold"
+                }}
+              >
+                Ver produto
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer style={{
+        marginTop: 40,
+        padding: 20,
+        textAlign: "center",
+        borderTop: "1px solid #222",
+        color: "#777"
+      }}>
+        © 2026 Agapeoutdoor
+      </footer>
+    </main>
+  );
+                        }
